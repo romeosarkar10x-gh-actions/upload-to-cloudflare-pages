@@ -1,0 +1,36 @@
+{
+    "name": "upload-to-cloudflare-pages",
+    "version": "0.0.0",
+    "description": "'Github Action' for uploading to 'Cloudflare Pages'",
+    "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/romeosarkar10x-gh-actions/upload-to-cloudflare-pages"
+    },
+    "scripts": {
+        "build": "rollup -c rollup.config.js",
+        "check-formatting": "prettier --check **/*.{js,ts,json}",
+        "format": "prettier --write **/*.{js,ts,json}",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "cloudflare-pages",
+        "github-actions"
+    ],
+    "author": "Romeo Sarkar",
+    "license": "ISC",
+    "packageManager": "pnpm@10.22.0",
+    "dependencies": {
+        "@actions/core": "^2.0.2",
+        "@rollup/plugin-commonjs": "^29.0.0",
+        "@rollup/plugin-node-resolve": "^16.0.3",
+        "@rollup/plugin-typescript": "^12.3.0",
+        "prettier": "^3.8.0",
+        "rollup": "^4.55.1",
+        "typescript": "^5.9.3"
+    },
+    "devDependencies": {
+        "@types/node": "^25.0.9",
+        "tslib": "^2.8.1"
+    }
+}
