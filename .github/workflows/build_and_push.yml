@@ -46,6 +46,11 @@ jobs:
             - name: Backup action.yml to a temporary location
               run: mv action.yml /tmp/action.yml
 
+            - name: Update 'user.name' and 'user.email'
+              run: |
+                  git config --local user.name "github-actions[bot]"
+                  git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
             - name: Fetch 'dist' branch
               run: |
                   if git fetch origin dist:dist; then
@@ -64,11 +69,6 @@ jobs:
 
             - name: Restory action.hml from temporary location
               run: mv /tmp/action.yml .
-
-            - name: Update 'user.name' and 'user.email'
-              run: |
-                  git config --local user.name "github-actions[bot]"
-                  git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
             - name: Stage 'dist'
               run: git add -f dist action.yml
