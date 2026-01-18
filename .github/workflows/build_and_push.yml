@@ -46,10 +46,14 @@ jobs:
               run: mv action.yml /tmp/action.yml
 
             - name: Fetch 'dist' branch
-              run: git fetch origin dist:dist || git switch --orphan dist
-
-            - name: Switch to 'dist' branch
-              run: git switch dist
+              run: |
+                  if git fetch origin dist:dist; then
+                      git switch dist
+                  else
+                      echo "Creating new orphan 'dist' branch"
+                      git switch --orphan dist
+                      git commit --allow-empty -m "Initialized 'dist' branch..."
+                  fi
 
             - name: Remove current dist
               run: rm -rf dist || true
